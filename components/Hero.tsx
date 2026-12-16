@@ -139,7 +139,8 @@ export default function Hero() {
       {/* 文字。層そのものは触れず、ボタンだけ触れる */}
       <motion.div
         className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-8 md:px-12 md:pb-12 lg:pl-24"
-        style={{ y: textY, opacity: fade }}
+        // 写真表示のとき（3D が使えない環境）は固定スクロールが無いので、文字は常に見せる
+        style={mode === "static" ? undefined : { y: textY, opacity: fade }}
       >
         <motion.div
           animate={{ opacity: focus === null ? 1 : 0, y: focus === null ? 0 : 16 }}
