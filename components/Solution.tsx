@@ -34,7 +34,7 @@ export default function Solution() {
       <div ref={banner} className="relative h-[82svh] min-h-[520px] overflow-hidden">
         <motion.div className="absolute inset-[-6%]" style={{ scale, y }}>
           <Image
-            src="/media/hero.png"
+            src="/media/hero.webp"
             alt="書類が一本の光の線に沿って、整然と流れていく"
             fill
             sizes="100vw"

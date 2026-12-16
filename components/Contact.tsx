@@ -50,7 +50,7 @@ export default function Contact() {
     <section id="contact" ref={ref} className="relative overflow-hidden bg-sumi">
       <motion.div className="absolute inset-0" style={{ scale }}>
         <Image
-          src="/media/contact.png"
+          src="/media/contact.webp"
           alt="暗いコンクリートの広間の奥で、扉が開き、朝の光が床に伸びている"
           fill
           sizes="100vw"

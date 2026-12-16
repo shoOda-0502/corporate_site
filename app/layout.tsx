@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
-    images: [{ url: "/media/hero.png", width: 1344, height: 752 }],
+    images: [{ url: "/media/og.jpg", width: 1229, height: 687 }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/media/hero.png"],
+    images: ["/media/og.jpg"],
   },
   robots: { index: true, follow: true },
 };

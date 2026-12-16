@@ -62,7 +62,7 @@ export default function Concept() {
 
         <div className="md:col-span-4 md:col-start-9">
           <RevealImage
-            src="/media/concept.png"
+            src="/media/concept.webp"
             alt="石の回廊に、朝の光が斜めに差し込んでいる"
             sizes="(min-width: 768px) 33vw, 100vw"
             className="aspect-[3/4] w-[78%] md:w-full"

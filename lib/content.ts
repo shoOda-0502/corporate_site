@@ -125,25 +125,25 @@ export const works = {
   lead: "アプリから自動化まで。これまでに手がけた仕事の一部です。",
   items: [
     {
-      image: "/media/work-logistics.png",
+      image: "/media/work-logistics.webp",
       kind: "アプリ開発",
       title: "物流業界向けモバイルアプリ",
       result: "累計200万ダウンロード超。開発と運用を担当。",
     },
     {
-      image: "/media/work-survey.png",
+      image: "/media/work-survey.webp",
       kind: "アプリ開発",
       title: "アンケート・ポイント交換アプリ",
       result: "iOSとAndroidの両ストアで公開。",
     },
     {
-      image: "/media/work-automation.png",
+      image: "/media/work-automation.webp",
       kind: "業務自動化",
       title: "SNS運用の自動化基盤",
       result: "投稿業務を、ほぼ無人に。",
     },
     {
-      image: "/media/work-crm.png",
+      image: "/media/work-crm.webp",
       kind: "システム開発",
       title: "リード獲得から顧客管理までの仕組み",
       result: "問い合わせ対応を一か所に集約。",

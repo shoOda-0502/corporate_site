@@ -1,7 +1,6 @@
 "use client";
 
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { MeshReflectorMaterial } from "@react-three/drei";
 import { Suspense, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
@@ -43,6 +42,7 @@ function Frame({
 }) {
   const group = useRef<THREE.Group>(null);
   const mat = useRef<THREE.MeshBasicMaterial>(null);
+  const mirror = useRef<THREE.MeshBasicMaterial>(null);
   const texture = useLoader(THREE.TextureLoader, url);
   const [hover, setHover] = useState(false);
 
@@ -63,7 +63,7 @@ function Frame({
     const g = group.current;
     if (!g) return;
     const a = (index - position.current) * STEP;
-    g.position.set(Math.sin(a) * RADIUS, FRAME_H / 2 + 0.35, Math.cos(a) * RADIUS - RADIUS);
+    g.position.set(Math.sin(a) * RADIUS, FRAME_H / 2 + 0.3, Math.cos(a) * RADIUS - RADIUS);
     g.rotation.y = a;
     if (mat.current) {
       // 正面の一枚だけを明るく、ほかは影に沈める
@@ -71,6 +71,7 @@ function Frame({
       const goal = open && index !== current ? 0.015 : 0.28 + front * 0.72 + (hover ? 0.12 : 0);
       const v = mat.current.color.r + (Math.min(1, goal) - mat.current.color.r) * (1 - Math.exp(-dt * 5));
       mat.current.color.setScalar(v);
+      mirror.current?.color.setScalar(v * 0.16);
     }
   });
 
@@ -78,7 +79,12 @@ function Frame({
     <group ref={group}>
       <mesh position={[0, 0, -0.04]}>
         <boxGeometry args={[FRAME_W + 0.1, FRAME_H + 0.1, 0.06]} />
-        <meshStandardMaterial color="#1c1914" roughness={0.6} metalness={0.4} />
+        <meshBasicMaterial color="#14110d" />
+      </mesh>
+      {/* 床への映り込み。計算はせず、上下を返した写真を暗く置く */}
+      <mesh position={[0, -(FRAME_H + 0.62), 0]} scale={[1, -1, 1]}>
+        <planeGeometry args={[FRAME_W, FRAME_H]} />
+        <meshBasicMaterial ref={mirror} map={texture} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
       <mesh
         onPointerOver={(e) => {
@@ -181,9 +187,9 @@ export default function GalleryScene({ images, current, open, onChange, onToggle
       }}
     >
       <Canvas
-        dpr={[1, lowPower ? 1.5 : 1.75]}
+        dpr={[1, lowPower ? 1.25 : 1.5]}
         frameloop={active ? "always" : "never"}
-        gl={{ antialias: true, powerPreference: "high-performance" }}
+        gl={{ antialias: !lowPower, powerPreference: "high-performance" }}
         camera={{ fov: 34, near: 0.1, far: 60, position: [0, 1.75, 8.2] }}
         onCreated={({ gl, scene }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -197,30 +203,6 @@ export default function GalleryScene({ images, current, open, onChange, onToggle
       >
         <Mover position={position} goal={goal} />
         <Rig open={open} />
-
-        <ambientLight color="#8a7358" intensity={0.5} />
-        <spotLight position={[0, 6.5, 4]} angle={0.5} penumbra={1} intensity={90} color="#ffcf96" distance={16} />
-
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -2]}>
-          <planeGeometry args={[60, 40]} />
-          {lowPower ? (
-            <meshStandardMaterial color="#14120f" roughness={0.4} metalness={0.5} />
-          ) : (
-            <MeshReflectorMaterial
-              color="#15120e"
-              roughness={0.55}
-              metalness={0.4}
-              mirror={0.6}
-              mixStrength={2.6}
-              mixBlur={5}
-              blur={[260, 80]}
-              resolution={512}
-              depthScale={0.5}
-              minDepthThreshold={0.3}
-              maxDepthThreshold={1.3}
-            />
-          )}
-        </mesh>
 
         <Suspense fallback={null}>
           {images.map((url, i) => (

@@ -40,7 +40,7 @@ export default function Features() {
               className="font-serif text-[clamp(2rem,4.2vw,4rem)] leading-[1.4]"
             />
             <RevealImage
-              src="/media/solution.png"
+              src="/media/solution.webp"
               alt="石の台座に、きちんと揃えられた書類の束。上から一筋の光が落ちている"
               sizes="(min-width: 768px) 40vw, 100vw"
               className="mt-12 aspect-[16/10] w-full md:mt-16"

@@ -23,6 +23,7 @@ npm run dev      # http://localhost:3000/lp
 | 直したいもの | ファイル |
 | --- | --- |
 | 文言・料金・FAQ・実績 | `lib/content.ts` |
+| 画像・映像 | `public/media/`（画像は WebP。`npm run media` で取り直し） |
 | 色・書体 | `app/globals.css` の `@theme` |
 | 最初の画面の 3D 空間 | `components/three/HallScene.tsx` |
 | 実績の 3D 展示室 | `components/three/GalleryScene.tsx` |

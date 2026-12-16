@@ -51,7 +51,7 @@ export default function Experience() {
     return (
       <section id="experience" className="relative bg-sumi">
         <div className="relative h-[70svh]">
-          <Image src="/media/experience.png" alt="夜明けの光が差す、片づいた執務室" fill sizes="100vw" className="object-cover" />
+          <Image src="/media/experience.webp" alt="夜明けの光が差す、片づいた執務室" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-sumi/40" />
         </div>
         <div className="mx-auto max-w-[1600px] space-y-6 px-6 py-20 md:px-12 lg:pl-24">
@@ -71,7 +71,7 @@ export default function Experience() {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div className="absolute inset-0" style={{ scale }}>
           <Image
-            src="/media/experience.png"
+            src="/media/experience.webp"
             alt="夜明けの光が差す、片づいた執務室。机の上にはノートパソコンとカップだけがある"
             fill
             sizes="100vw"

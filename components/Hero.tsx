@@ -85,7 +85,7 @@ export default function Hero() {
         <motion.div className="absolute inset-0" style={{ scale: sceneScale }}>
           {mode === "static" && (
             <Image
-              src="/media/hero.png"
+              src="/media/hero.webp"
               alt="石とコンクリートの静かな空間を、書類が一本の光の線に沿って整然と流れていく"
               fill
               priority
@@ -120,7 +120,6 @@ export default function Hero() {
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-sumi to-transparent" />
           <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sumi/70 to-transparent" />
         </div>
-        <div className="grain pointer-events-none absolute inset-0" />
       </motion.div>
 
       {/* 光の線 */}
@@ -234,7 +233,7 @@ export default function Hero() {
             key={service.name}
             role="dialog"
             aria-label={service.name}
-            className="absolute inset-x-0 bottom-0 z-20 border-t border-paper/15 bg-sumi/85 px-6 pb-8 pt-7 backdrop-blur-md md:inset-x-auto md:bottom-auto md:left-12 md:top-1/2 md:w-[min(34rem,42vw)] md:-translate-y-1/2 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none lg:left-24"
+            className="absolute inset-x-0 bottom-0 z-20 border-t border-paper/15 bg-sumi/95 px-6 pb-8 pt-7 md:inset-x-auto md:bottom-auto md:left-12 md:top-1/2 md:w-[min(34rem,42vw)] md:-translate-y-1/2 md:border-0 md:bg-transparent md:p-0 lg:left-24"
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}

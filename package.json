@@ -13,12 +13,12 @@
   "dependencies": {
     "@fontsource/shippori-mincho": "^5.3.1",
     "@fontsource/zen-kaku-gothic-new": "^5.3.2",
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.3",
     "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "three": "^0.187.0"
   },
   "devDependencies": {

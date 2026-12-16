@@ -10,7 +10,7 @@ export default function Problem() {
         <div className="md:col-span-5">
           <div className="md:sticky md:top-28">
             <RevealImage
-              src="/media/problem.png"
+              src="/media/problem.webp"
               alt="夕暮れの机に積み上がった書類の山と、砂時計"
               sizes="(min-width: 768px) 40vw, 100vw"
               from="left"

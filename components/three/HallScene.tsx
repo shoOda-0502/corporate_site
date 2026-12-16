@@ -1,7 +1,6 @@
 "use client";
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { MeshReflectorMaterial } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { cardTexture, glowTexture, travertineTexture } from "./materials";
@@ -127,13 +126,8 @@ function FlowingSheets({ count }: { count: number }) {
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, count]} frustumCulled={false}>
       <planeGeometry args={[0.62, 0.88]} />
-      <meshStandardMaterial
-        color="#f1ebe0"
-        emissive="#f1e4cc"
-        emissiveIntensity={0.42}
-        roughness={0.9}
-        side={THREE.DoubleSide}
-      />
+      {/* 光を計算しない素材にして、描画を軽くする */}
+      <meshBasicMaterial color="#cdc5b6" side={THREE.DoubleSide} />
     </instancedMesh>
   );
 }
@@ -152,7 +146,7 @@ function ServiceCard({
   onSelect: () => void;
 }) {
   const group = useRef<THREE.Group>(null);
-  const mat = useRef<THREE.MeshStandardMaterial>(null);
+  const mat = useRef<THREE.MeshBasicMaterial>(null);
   const halo = useRef<THREE.MeshBasicMaterial>(null);
   const [hover, setHover] = useState(false);
   const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
@@ -197,8 +191,8 @@ function ServiceCard({
     g.position.y = y + Math.sin(t * 0.8 + index * 2) * 0.03;
     g.rotation.z = Math.sin(t * 0.5 + index) * 0.012;
     if (mat.current) {
-      const goal = hover || focused ? 0.95 : 0.7;
-      mat.current.emissiveIntensity += (goal - mat.current.emissiveIntensity) * k;
+      const goal = hover || focused ? 1 : 0.86;
+      mat.current.color.setScalar(mat.current.color.r + (goal - mat.current.color.r) * k);
       // ほかの紙を選んでいる間は、姿を消して主役をゆずる
       mat.current.opacity += ((dimmed ? 0 : 1) - mat.current.opacity) * k;
       g.visible = mat.current.opacity > 0.02;
@@ -240,15 +234,12 @@ function ServiceCard({
         }}
       >
         <planeGeometry args={[1.12, 1.53]} />
-        <meshStandardMaterial
+        <meshBasicMaterial
           ref={mat}
           map={texture ?? undefined}
-          emissiveMap={texture ?? undefined}
-          color="#f3ede1"
-          emissive="#ffffff"
-          emissiveIntensity={0.7}
-          roughness={0.85}
+          color="#dbdbdb"
           transparent
+          toneMapped={false}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -256,7 +247,7 @@ function ServiceCard({
   );
 }
 
-function Hall({ lowPower }: { lowPower: boolean }) {
+function Hall() {
   const stone = useMemo(() => travertineTexture(), []);
   const stoneCeiling = useMemo(() => {
     const t = stone.clone();
@@ -283,43 +274,39 @@ function Hall({ lowPower }: { lowPower: boolean }) {
       {/* 床 */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, midZ]}>
         <planeGeometry args={[70, length + 30]} />
-        {lowPower ? (
-          <meshStandardMaterial color="#14120f" roughness={0.4} metalness={0.5} />
-        ) : (
-          <MeshReflectorMaterial
-            color="#16130f"
-            roughness={0.62}
-            metalness={0.35}
-            mirror={0.55}
-            mixStrength={2.2}
-            mixBlur={6}
-            blur={[320, 90]}
-            resolution={512}
-            depthScale={0.6}
-            minDepthThreshold={0.3}
-            maxDepthThreshold={1.3}
-          />
-        )}
+        <meshLambertMaterial color="#1d1a15" />
+      </mesh>
+      {/* 床に映る光の線（映り込みを計算せず、光の帯を一枚置く） */}
+      <mesh rotation={[-Math.PI / 2, 0, Math.PI / 2]} position={[WALL_X - 1.5, 0.01, midZ]}>
+        <planeGeometry args={[length, 4.2]} />
+        <meshBasicMaterial
+          map={glow}
+          transparent
+          opacity={0.42}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          toneMapped={false}
+        />
       </mesh>
 
       {/* コンクリートの壁 */}
       <mesh position={[WALL_X + 0.4, 3, midZ]}>
         <boxGeometry args={[0.8, 6, length]} />
-        <meshStandardMaterial color="#39342d" roughness={0.95} />
+        <meshLambertMaterial color="#39342d" />
       </mesh>
 
       {/* トラバーチンの柱 */}
       {pillars.map((z) => (
         <mesh key={z} position={[WALL_X - 0.12, 3, z]}>
           <boxGeometry args={[0.5, 6, 2.4]} />
-          <meshStandardMaterial map={stone} roughness={0.92} />
+          <meshLambertMaterial map={stone} />
         </mesh>
       ))}
 
       {/* 天井の石の梁 */}
       <mesh position={[2.9, 5.6, midZ]}>
         <boxGeometry args={[4.4, 0.5, length]} />
-        <meshStandardMaterial map={stoneCeiling} roughness={0.92} />
+        <meshLambertMaterial map={stoneCeiling} />
       </mesh>
 
       {/* 光の線 */}
@@ -339,11 +326,11 @@ function Hall({ lowPower }: { lowPower: boolean }) {
       </mesh>
 
       {/* 線が放つ光と、梁からの落ち光 */}
-      {[5, -1.5, -8, -15, -23].map((z) => (
-        <pointLight key={`l${z}`} position={[3.3, LINE_Y, z]} color="#ffc080" intensity={8} distance={11} decay={1.7} />
+      {[4, -5, -15].map((z) => (
+        <pointLight key={`l${z}`} position={[3.3, LINE_Y, z]} color="#ffc080" intensity={13} distance={15} decay={1.6} />
       ))}
-      {pillars.slice(0, 4).map((z) => (
-        <pointLight key={`c${z}`} position={[3.5, 4.7, z]} color="#ffc98a" intensity={16} distance={9} decay={1.8} />
+      {pillars.slice(0, 2).map((z) => (
+        <pointLight key={`c${z}`} position={[3.5, 4.7, z]} color="#ffc98a" intensity={18} distance={10} decay={1.8} />
       ))}
       <ambientLight color="#8a7358" intensity={0.22} />
     </>
@@ -382,9 +369,9 @@ export default function HallScene({ services, focus, onFocus, onReady, onInterac
       onPointerLeave={() => (pointerState.current = null)}
     >
       <Canvas
-        dpr={[1, lowPower ? 1.5 : 1.75]}
+        dpr={[1, lowPower ? 1.25 : 1.5]}
         frameloop={active ? "always" : "never"}
-        gl={{ antialias: true, powerPreference: "high-performance" }}
+        gl={{ antialias: !lowPower, powerPreference: "high-performance" }}
         camera={{ fov: 38, near: 0.1, far: 90, position: [-1.3, 1.62, 9.2] }}
         onCreated={({ gl, scene }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -398,8 +385,8 @@ export default function HallScene({ services, focus, onFocus, onReady, onInterac
         }}
       >
         <Rig focus={focus} drag={drag} travel={travel} />
-        <Hall lowPower={lowPower} />
-        <FlowingSheets count={lowPower ? 22 : 30} />
+        <Hall />
+        <FlowingSheets count={lowPower ? 20 : 28} />
         {services.map((service, i) => (
           <ServiceCard
             key={service.name}

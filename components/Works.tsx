@@ -150,7 +150,7 @@ export default function Works() {
                 key="detail"
                 role="dialog"
                 aria-label={item.title}
-                className="absolute inset-x-0 bottom-0 z-10 border-t border-paper/15 bg-sumi/85 px-6 pb-8 pt-7 backdrop-blur-md md:inset-x-auto md:bottom-auto md:left-12 md:top-1/2 md:w-[min(30rem,38vw)] md:-translate-y-1/2 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none lg:left-24"
+                className="absolute inset-x-0 bottom-0 z-10 border-t border-paper/15 bg-sumi/95 px-6 pb-8 pt-7 md:inset-x-auto md:bottom-auto md:left-12 md:top-1/2 md:w-[min(30rem,38vw)] md:-translate-y-1/2 md:border-0 md:bg-transparent md:p-0 lg:left-24"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}

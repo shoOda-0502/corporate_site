@@ -31,7 +31,7 @@ export default function Header() {
     <>
       <motion.header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          solid && !open ? "bg-sumi/75 backdrop-blur-md" : "bg-transparent"
+          solid && !open ? "bg-sumi/90" : "bg-transparent"
         }`}
         initial={false}
         animate={{ y: hidden ? "-100%" : "0%" }}
