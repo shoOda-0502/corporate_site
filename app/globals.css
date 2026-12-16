@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* 色は素材の中にあるものから取っています。
+   墨（影）／コンクリート／トラバーチン（石）／紙／光 */
+@theme {
+  --color-sumi: #0b0a08;
+  --color-concrete: #191714;
+  --color-ash: #2b2823;
+  --color-stone: #91897c;
+  --color-travertine: #d8ccb6;
+  --color-paper: #f3ede1;
+  --color-light: #e4ad66;
+
+  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho",
+    "YuMincho", serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Meiryo", sans-serif;
+
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-sumi);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-paper);
+  background: var(--color-sumi);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  /* 日本語を文節で折り返す（対応ブラウザのみ） */
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+p {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-light);
+  color: var(--color-sumi);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-light);
+  outline-offset: 4px;
+}
+
+/* 映像が無いときのヒーロー画像を、ごくゆっくり寄せる */
+@keyframes slow-push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.slow-push {
+  animation: slow-push 24s ease-out forwards;
+}
+
+/* 実績の横スクロール（スマートフォン） */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* フィルムの粒子。写真とベタ面の質感をそろえる */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .slow-push {
+    animation: none;
+  }
+}

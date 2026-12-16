@@ -1,0 +1,33 @@
+{
+  "name": "soarenrich-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "media": "node scripts/fetch-media.mjs",
+    "predev": "node scripts/fetch-media.mjs --if-missing",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prebuild": "node scripts/fetch-media.mjs --if-missing"
+  },
+  "dependencies": {
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^15.0.3",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.8"
+  }
+}
